@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DDogs</title>
+    <link rel="shortcut icon" href="emojione--dog-face.svg" type="image/x-icon">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+
+        /* --- ESTILOS DEL CONTENIDO (PERRITOS) --- */
+        .contenido {
+            padding: 20px;
+            text-align: center; /* Centra el botón y la imagen */
+            flex: 1;
+        }
+
+        #resultado img {
+            height: 400px; /* 1. Fuerza a todas las imágenes a medir exactamente esto de alto */
+            width: 100%;   /* O puedes usar un ancho fijo también, por ejemplo: width: 500px; */
+            max-width: 500px; /* Evita que se estire demasiado a lo ancho en pantallas grandes */
+    
+            object-fit: cover; /* 2. Evita que la imagen se deforme (aplique 'recorte' inteligente) */
+            object-position: center; /* Centra el recorte para que no se corte la cara del perrito */
+
+            /* Tus estilos anteriores */
+            border-radius: 12px;
+            border: 1px solid rgba(0, 0, 0, 0.15);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 15px;
+        }
+
+        .btn-random {
+            background-color: #d3a135; /* Color de fondo (amarillo llamativo) */
+            color: #1a1a1a;            /* Color del texto (oscuro para que contraste) */
+            font-size: 16px;           /* Tamaño de la letra */
+            font-weight: bold;         /* Letra en negrita */
+            font-family: 'Fredoka', 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+            padding: 12px 24px;        /* Espacio interno (alto y ancho) para darle volumen */
+            border: none;              /* Quita el borde gris feo por defecto */
+            border-radius: 8px;        /* Bordes redondeados */
+            cursor: pointer;           /* Cambia el cursor a una manito al pasar por encima */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Sombra sutil para darle profundidad */
+            transition: all 0.3s ease; /* Hace que las animaciones al pasar el mouse sean suaves */
+            
+        }
+
+        /* EFECTO HOVER: Lo que pasa cuando pones el mouse encima del botón */
+        .btn-random:hover {
+            background-color: #e0a800; /* Se oscurece un poco el fondo */
+            transform: translateY(-2px); /* El botón "sube" 2 píxeles sutilmente */
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15); /* La sombra aumenta para dar efecto de flotado */
+        }
+
+        /* EFECTO ACTIVE: Lo que pasa justo en el milisegundo que haces clic */
+        .btn-random:active {
+            transform: translateY(0); /* Vuelve a su posición original */
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1); /* Disminuye la sombra */
+        }
+        .pie-pagina{
+        background-color: #4d3400; /* Color de fondo oscuro para el pie de página */
+        color: #ffffff;
+        text-align: center;
+        }
+
+    </style>
+</head>
+<body>
+    <header class="banner-superior">
+        <h1>DDogs</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">RandomDog</a></li>
+                <li><a href="choosedog.html">ChooseDog</a></li>
+                <li><a href="doglibrary.html">DogLibrary</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="contenido">
+        <div id="resultado"></div>
+        <button class="btn-random" onclick="xhttpRequest()">RandomDog</button>
+    </main>
+
+    <footer class="pie-pagina">
+        <p>&copy; 2026 DDogs. All rights reserved.</p>
+    </footer>
+    <script src="index.js"></script>
+
+</body>
+</html>

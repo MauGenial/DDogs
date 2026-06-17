@@ -1,0 +1,69 @@
+
+/* --- ESTILOS GENERALES --- */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap');
+html, body {
+    min-height: 100%;
+    margin: 0;
+}
+body {
+    background-image: url('maurosigma.png');
+    background-repeat: repeat; /* Repite la imagen para cubrir toda la pantalla */
+    background-color: #c4956a; /* Un gris muy claro y moderno que resalta el banner */
+    margin: 0; /* Quita los márgenes blancos por defecto del navegador */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: 'Fredoka', 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif
+}
+main {
+    flex: 1;
+}
+
+/* --- ESTILOS DEL BANNER DE NAVEGACIÓN --- */
+.banner-superior {
+    background-color: #4d3400; /* Color de fondo oscuro para el banner */
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between; /* Separa el título de los enlaces */
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    top: 0;
+}
+
+.banner-superior h1 {
+    color: #ffffff;
+    margin: 0;
+    font-size: 24px;
+}
+
+.banner-superior ul {
+    list-style: none; /* Quita los puntitos de la lista */
+    margin: 0;
+    padding: 0;
+    display: flex; /* Hace que los elementos se pongan uno al lado del otro */
+    gap: 20px; /* Separación entre cada opción */
+}
+
+.banner-superior a {
+    color: #ffffff;
+    text-decoration: none; /* Quita el subrayado de los enlaces */
+    font-size: 16px;
+    font-weight: 500;
+    transition: color 0.3s;
+    border-bottom-width: 10px;
+    border-bottom-color: #1b1300;
+}
+
+/* Efecto al pasar el mouse por encima de las opciones */
+.banner-superior a:hover {
+    color: #ffc107; /* Color amarillo/dorado al hacer hover */
+}
+
+/* --- ESTILOS DEL PIE DE PÁGINA (Opcional, para que combine con tu paleta) --- */
+.pie-pagina {
+    background-color: #4d3400; /* El mismo marrón de tu banner y botón */
+    color: white;
+    text-align: center;
+    padding: 15px 0;
+    margin-top: auto; /* Refuerzo para asegurar su posición abajo */
+}

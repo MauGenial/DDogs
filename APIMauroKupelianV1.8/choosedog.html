@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChooseDog - DDogs</title>
+    <link rel="shortcut icon" href="emojione--dog-face.svg" type="image/x-icon">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* --- ESTILOS DEL JUEGO --- */
+        .contenido-juego {
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Contenedor que pone las dos opciones una al lado de la otra */
+        .juego-contenedor {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 30px;
+            flex-wrap: wrap; /* Para que en celulares se ponga uno abajo del otro */
+        }
+
+        /* Cada tarjeta de perro */
+        .opcion-perro {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            background: #d3a135;
+            padding: 10px;
+            border-radius: 16px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+
+        /* Efecto al pasar el mouse sobre el perro que quieres elegir */
+        .opcion-perro:hover {
+            transform: scale(1.03); /* Se agranda un poquito */
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .overlay.select {
+            background: rgba(0, 128, 0, 0.45);
+            z-index: 2; /* Asegura que el overlay de selección esté por encima*/
+        }
+
+        .overlay.reject {
+            background: rgba(255, 0, 0, 0.45);
+            z-index: 2; /* Asegura que el overlay de rechazo esté por encima*/
+        }
+
+        .overlay.show {
+            opacity: 1;
+            animation: overlay-fade-out 1.5s ease forwards;
+        }
+
+        .overlay {
+            color: #ffffff;
+            font-size: 5rem;
+            font-weight: 700;
+            text-shadow: 0 0 14px rgba(0, 0, 0, 0.35);
+        }
+
+        @keyframes overlay-fade-out {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+
+        /* Aplicamos las reglas para las imágenes */
+        .opcion-perro img {
+            width: 300px;
+            height: 400px;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 12px;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            display: block; /* Quita espacios rebeldes abajo de la imagen */
+        }
+
+        /* Estilo para cuando una imagen está cargando */
+        .cargando {
+            opacity: 0.5;
+            pointer-events: none; /* Evita que hagan click mientras carga */
+        }
+
+        .breed-name {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            right: 10px;
+            background: #ffffff;
+            color: #000000;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 14px;
+            text-align: center;
+            z-index: 1;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="banner-superior">
+        <h1>DDogs</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">RandomDog</a></li>
+                <li><a href="choosedog.html">ChooseDog</a></li>
+                <li><a href="doglibrary.html">DogLibrary</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="contenido-juego">
+        <h2 style="color: #ffffff; text-shadow: 1px 3px 10px rgba(14, 14, 14, 0.55);">Choose Your Favourite Dog</h2>
+        
+        <div class="juego-contenedor">
+            <div class="opcion-perro" id="perro-izq" onclick="elegirPerro('izq')">
+                <div class="overlay" id="overlay-izq"></div>
+                <div class="breed-name" id="breed-izq">Loading...</div>
+                <img id="img-izq" src="" alt="Loading image...">
+            </div>
+
+            <div class="opcion-perro" id="perro-der" onclick="elegirPerro('der')">
+                <div class="overlay" id="overlay-der"></div>
+                <div class="breed-name" id="breed-der">Loading...</div>
+                <img id="img-der" src="" alt="Loading image...">
+            </div>
+        </div>
+    </main>
+
+    <footer class="pie-pagina">
+    <p>&copy; 2026 DDogs. All rights reserved.</p>
+    </footer>
+
+    <script src="choosedog.js"></script>
+</body>
+</html>

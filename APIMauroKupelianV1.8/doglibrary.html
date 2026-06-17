@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DogLibrary - DDogs</title>
+    <link rel="shortcut icon" href="emojione--dog-face.svg" type="image/x-icon">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* --- ESTILOS DE LA BIBLIOTECA --- */
+        .titulo-seccion {
+            text-align: center;
+            margin-top: 30px;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        /* --- ESTILOS DEL BUSCADOR --- */
+        .contenedor-buscador {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .input-buscador {
+            width: 80%;
+            max-width: 400px;
+            padding: 12px 20px;
+            font-size: 16px;
+            border: 2px solid #4d3400;
+            border-radius: 25px;
+            outline: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: border-color 0.3s;
+        }
+
+        .input-buscador:focus {
+            border-color: #ffc107; /* Cambia a amarillo cuando haces clic para escribir */
+        }
+
+        /* --- GRID Y TARJETAS (Arregla el estiramiento vertical) --- */
+        .biblioteca-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+            padding: 30px;
+            align-items: start; /* Evita que las tarjetas se estiren hacia abajo */
+            flex: 1;           /* Empuja el footer al fondo si hay pocas tarjetas */
+        }
+
+        .tarjeta-perro {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.2s;
+            cursor: pointer;
+            height: fit-content; /* 👈 Hacemos que la tarjeta solo mida lo que mide su contenido */
+        }
+
+        .tarjeta-perro:hover {
+            transform: translateY(-5px);
+        }
+
+        .tarjeta-perro img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            object-position: center;
+            background-color: #eee;
+        }
+
+        .tarjeta-perro p {
+            margin: 0;
+            padding: 15px 10px; /* Altura y Anchura */
+            font-weight: bold;
+            color: #333;
+            text-transform: capitalize;
+            font-size: 16px;
+        }
+
+        /* --- ESTILOS DEL MODAL --- */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-contenido {
+            background-color: white;
+            width: 90%;
+            max-width: 650px;
+            border-radius: 20px;
+            padding: 30px;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            animation: aparecer 0.3s ease;
+        }
+
+        @keyframes aparecer {
+            from { transform: translateY(-30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-cerrar {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 32px;
+            font-weight: bold;
+            color: #666;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        
+        .modal-cerrar:hover {
+            color: #000;
+        }
+
+        .modal-cuerpo {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .modal-cuerpo img {
+            width: 280px;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 14px;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .modal-info {
+            flex: 1;
+            min-width: 240px;
+            text-align: left;
+        }
+
+        .modal-info h2 {
+            margin-top: 0;
+            text-transform: capitalize;
+            color: #4d3400;
+            font-size: 26px;
+            border-bottom: 2px solid #ffc107;
+            padding-bottom: 5px;
+        }
+
+        .modal-info p {
+            color: #444;
+            line-height: 1.5;
+            margin: 10px 0;
+            font-size: 15px;
+        }
+        /* --- ESTILOS DEL BOTÓN IR ARRIBA --- */
+        .btn-subir {
+            display: none; /* Oculto por defecto en la parte superior */
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 99; /* Por encima de las tarjetas, pero debajo del modal */
+            background-color: #4d3400; /* A juego con tu banner */
+            color: white;
+            border: none;
+            outline: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%; /* Lo hace un círculo perfecto */
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            font-size: 24px;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.2s;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-subir:hover {
+            background-color: #ffc107; /* Cambia a amarillo al pasar el mouse */
+            color: #4d3400;
+            transform: scale(1.1); /* Se agranda un poquito */
+        }
+        /* Contenedor de la imagen y las flechas */
+        .contenedor-foto-tarjeta {
+            position: relative;
+            width: 100%;
+            height: 200px;
+        }
+
+        /* Estilo general para las flechas izquierda y derecha */
+        .flecha-carrusel {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(77, 52, 0, 0.7); /* El color marrón de tu banner con transparencia */
+            color: white;
+            border: none;
+            outline: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s, transform 0.1s;
+            z-index: 10; /* Asegura que queden encima de la foto */
+            opacity: 0;  /* Ocultas por defecto */
+        }
+
+        /* Muestra las flechas solo cuando pasas el mouse por encima de la tarjeta */
+        .tarjeta-perro:hover .flecha-carrusel {
+            opacity: 1;
+        }
+
+        .flecha-carrusel:hover {
+            background-color: #ffc107; /* Color amarillo al pasar el mouse */
+            color: #4d3400;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .flecha-izq {
+            left: 8px;
+        }
+
+        .flecha-der {
+            right: 8px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="banner-superior">
+        <h1>DDogs</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">RandomDog</a></li>
+                <li><a href="choosedog.html">ChooseDog</a></li>
+                <li><a href="doglibrary.html">DogLibrary</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <h2 class="titulo-seccion">Dog Library</h2>
+
+    <div class="contenedor-buscador">
+        <input type="text" id="buscador" class="input-buscador" placeholder="Search dog breed... 🔍">
+    </div>
+
+    <main class="biblioteca-grid" id="grid-razas"></main>
+    
+    <div id="mi-modal" class="modal-overlay" onclick="cerrarModalFondo(event)">
+        <div class="modal-contenido">
+            <span class="modal-cerrar" onclick="cerrarModal()">&times;</span>
+            <div class="modal-cuerpo">
+                <img id="modal-img" src="" alt="Cargando imagen...">
+                <div class="modal-info">
+                    <h2 id="modal-titulo">Nombre</h2>
+                    <div id="modal-texto"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <button id="btnSubir" class="btn-subir" onclick="subirArriba()">▲</button>
+
+    <footer class="pie-pagina">
+    <p>&copy; 2026 DDogs. All rights reserved.</p>
+    </footer>
+    
+    <script src="doglibrary.js"></script>
+
+</body>
+</html>
